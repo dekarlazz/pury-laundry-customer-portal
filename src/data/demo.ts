@@ -80,4 +80,5 @@ export const orderStatusLabels: Record<LaundryOrder['status'], string> = {
   'menunggu-pembayaran': 'Selesai (menunggu pembayaran)',
   diantar: 'Diantar',
   diterima: 'Diterima',
+  dibatalkan: 'Dibatalkan',
 }

@@ -1,3 +1,4 @@
+import { seedOrders } from '../data/demo'
 import { laundryServices } from '../data/services'
 import type { Customer, LaundryOrder, OrderDraft } from '../types/laundry'
 
@@ -105,4 +106,38 @@ export function createOrder(customer: Customer, draft: OrderDraft): LaundryOrder
   window.localStorage.setItem(ORDERS_KEY, JSON.stringify([order, ...createdOrders]))
   clearOrderDraft()
   return order
+}
+
+
+// Menggabungkan pesanan dummy, pesanan baru, dan perubahan status/pembayaran
+// yang disimpan di browser. Versi tersimpan menang jika kodenya sama.
+export function readAllOrders(customerId?: string): LaundryOrder[] {
+  const merged = new Map<string, LaundryOrder>()
+  for (const order of seedOrders) merged.set(order.id, order)
+  for (const order of readCreatedOrders()) merged.set(order.id, order)
+
+  const orders = [...merged.values()]
+  return customerId ? orders.filter((order) => order.customerId === customerId) : orders
+}
+
+export function findOrder(orderId: string, customerId: string): LaundryOrder | null {
+  return (
+    readAllOrders(customerId).find((order) => order.id === orderId) ?? null
+  )
+}
+
+export function updateOrder(updatedOrder: LaundryOrder): LaundryOrder {
+  const storedOrders = readCreatedOrders()
+  const nextOrders = [
+    updatedOrder,
+    ...storedOrders.filter((order) => order.id !== updatedOrder.id),
+  ]
+  window.localStorage.setItem(ORDERS_KEY, JSON.stringify(nextOrders))
+  return updatedOrder
+}
+
+export const paymentStatusLabels: Record<LaundryOrder['paymentStatus'], string> = {
+  'belum-dibayar': 'Belum dibayar',
+  'menunggu-verifikasi': 'Menunggu verifikasi',
+  lunas: 'Lunas',
 }

@@ -3,14 +3,17 @@ import { Layout } from './components/Layout'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { HistoryPage } from './pages/HistoryPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NewOrderPage } from './pages/NewOrderPage'
 import { OrderConfirmPage } from './pages/OrderConfirmPage'
+import { OrderDetailPage } from './pages/OrderDetailPage'
+import { PaymentPage } from './pages/PaymentPage'
 import { RegisterPage } from './pages/RegisterPage'
 
 // Peta route aplikasi.
-// S-01 sampai S-06 sudah terisi; S-07 sampai S-09 menyusul bertahap.
+// S-01 sampai S-09 sudah terisi; tahap berikutnya penyempurnaan dan deployment.
 export default function App() {
   return (
     <Routes>
@@ -23,38 +26,11 @@ export default function App() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="orders/new" element={<NewOrderPage />} />
           <Route path="orders/confirm" element={<OrderConfirmPage />} />
+          <Route path="payment/:orderId" element={<PaymentPage />} />
+          <Route path="history" element={<HistoryPage />} />
+          <Route path="orders/:orderId" element={<OrderDetailPage />} />
         </Route>
 
-        <Route
-          path="payment/:orderId"
-          element={
-            <ComingSoonPage
-              title="Pembayaran"
-              stage="S-07 · Tahap 4"
-              description="Pilihan metode pembayaran dan unggah bukti pembayaran akan dibangun di sini."
-            />
-          }
-        />
-        <Route
-          path="history"
-          element={
-            <ComingSoonPage
-              title="Riwayat Pesanan"
-              stage="S-08 · Tahap 4"
-              description="Daftar pesanan aktif dan pesanan yang sudah selesai akan tampil di sini."
-            />
-          }
-        />
-        <Route
-          path="orders/:orderId"
-          element={
-            <ComingSoonPage
-              title="Detail & Pelacakan"
-              stage="S-09 · Tahap 4"
-              description="Status dan perkembangan cucian akan dilacak dari halaman ini."
-            />
-          }
-        />
         <Route
           path="*"
           element={

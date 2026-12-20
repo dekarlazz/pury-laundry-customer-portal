@@ -27,6 +27,7 @@ export type OrderStatus =
   | 'menunggu-pembayaran'
   | 'diantar'
   | 'diterima'
+  | 'dibatalkan'
 
 export type PaymentStatus = 'belum-dibayar' | 'menunggu-verifikasi' | 'lunas'
 
@@ -46,6 +47,7 @@ export interface LaundryOrder {
   pickupDateLabel?: string
   pickupTimeLabel?: string
   notes?: string
+  paymentMethod?: string
 }
 
 // Isian formulir S-05 yang belum dikonfirmasi menjadi pesanan.

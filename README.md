@@ -10,10 +10,10 @@ Project ini dibangun bertahap berdasarkan rancangan 9 layar (S-01 sampai S-09).
 - [x] **Tahap 1 — Scaffold + Beranda (S-01)**
 - [x] **Tahap 2 — Registrasi, Login, dan Dashboard (S-02–S-04)**
 - [x] **Tahap 3 — Formulir dan Konfirmasi Pesanan (S-05–S-06)**
-- [ ] Tahap 4 — Pembayaran, Riwayat, dan Pelacakan (S-07–S-09)
+- [x] **Tahap 4 — Pembayaran, Riwayat, dan Pelacakan (S-07–S-09)**
 - [ ] Tahap 5 — Penyempurnaan, dokumentasi, dan deployment
 
-Route untuk halaman berikutnya sudah disiapkan dan sementara menampilkan halaman placeholder sesuai tahap pengembangannya.
+Kesembilan layar utama sudah terhubung. Tahap berikutnya adalah penyempurnaan, screenshot aplikasi asli, dan deployment.
 
 ## Fitur yang Sudah Dibangun
 
@@ -29,6 +29,10 @@ Route untuk halaman berikutnya sudah disiapkan dan sementara menampilkan halaman
 - Perhitungan estimasi biaya secara langsung dari tarif layanan dan berat
 - Ringkasan pesanan sebelum konfirmasi
 - Pesanan baru tersimpan di `localStorage` dan tampil sebagai pesanan aktif di Dashboard
+- Pembayaran dummy melalui QRIS, transfer bank, e-wallet, atau tunai dengan unggah bukti
+- Riwayat pesanan dengan filter semua, aktif, dan selesai
+- Detail pesanan dengan timeline pelacakan dari diterima sampai diterima pelanggan
+- Pembatalan pesanan sebelum penjemputan; tombol nonaktif setelah cucian dijemput
 - Header, menu seluler, dan navigasi bawah yang menyesuaikan status login
 - Routing untuk seluruh halaman Customer Portal
 

@@ -2,10 +2,9 @@ import { CalendarClock, ChevronRight, LogOut, Plus, Shirt, WashingMachine, Zap }
 import { Link, useNavigate } from 'react-router-dom'
 import { StatusBadge } from '../components/StatusBadge'
 import { useAuth } from '../context/auth'
-import { seedOrders } from '../data/demo'
 import { laundryServices } from '../data/services'
 import { formatRupiah, formatWeight } from '../lib/format'
-import { readCreatedOrders } from '../lib/orders'
+import { readAllOrders } from '../lib/orders'
 import type { ServiceId } from '../types/laundry'
 
 const serviceIcons: Record<ServiceId, typeof Shirt> = {
@@ -24,8 +23,8 @@ export function DashboardPage() {
   if (!user) return null
 
   const firstName = user.name.split(' ')[0]
-  const activeOrders = [...readCreatedOrders(), ...seedOrders].filter(
-    (order) => order.customerId === user.id && order.status !== 'diterima',
+  const activeOrders = readAllOrders(user.id).filter(
+    (order) => order.status !== 'diterima' && order.status !== 'dibatalkan',
   )
 
   function handleLogout() {
@@ -114,13 +113,23 @@ export function DashboardPage() {
                       </div>
                     </dl>
 
-                    <Link
-                      to={`/orders/${order.id}`}
-                      className="mt-4 inline-flex items-center gap-1 font-extrabold text-brand-700 transition hover:text-brand-800"
-                    >
-                      Lihat detail & lacak
-                      <ChevronRight className="size-4" aria-hidden="true" />
-                    </Link>
+                    <div className="mt-4 flex flex-wrap items-center gap-4">
+                      <Link
+                        to={`/orders/${order.id}`}
+                        className="inline-flex items-center gap-1 font-extrabold text-brand-700 transition hover:text-brand-800"
+                      >
+                        Lihat detail & lacak
+                        <ChevronRight className="size-4" aria-hidden="true" />
+                      </Link>
+                      {order.paymentStatus === 'belum-dibayar' && order.finalTotal && (
+                        <Link
+                          to={`/payment/${order.id}`}
+                          className="rounded-full bg-brand-600 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-brand-700"
+                        >
+                          Bayar Sekarang
+                        </Link>
+                      )}
+                    </div>
                   </article>
                 )
               })}
