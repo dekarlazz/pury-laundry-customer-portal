@@ -110,7 +110,7 @@ export function NewOrderPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <p className="text-sm font-extrabold tracking-wide text-brand-700 uppercase">
-        S-05 · Pesanan Baru
+        Pesanan Baru
       </p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
         Mau laundry apa hari ini?

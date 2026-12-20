@@ -9,6 +9,7 @@ import {
   Truck,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../context/auth'
 import { LaundryIllustration } from '../components/LaundryIllustration'
 import { ServiceCard } from '../components/ServiceCard'
 import { laundryServices } from '../data/services'
@@ -33,6 +34,8 @@ const steps = [
 
 // S-01 — Beranda & Informasi Layanan.
 export function HomePage() {
+  const { user } = useAuth()
+
   return (
     <>
       <section className="overflow-hidden bg-linear-to-b from-brand-100 via-brand-50 to-mist-50">
@@ -53,7 +56,7 @@ export function HomePage() {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/register"
+                to={user ? '/orders/new' : '/register'}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 font-extrabold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
                 Buat Pesanan

@@ -97,7 +97,7 @@ export function OrderDetailPage() {
       <div className="mt-6 flex flex-wrap items-start justify-between gap-5">
         <div>
           <p className="text-sm font-extrabold tracking-wide text-brand-700 uppercase">
-            S-09 · Detail & Pelacakan
+            Detail & Pelacakan
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
             {order.id}

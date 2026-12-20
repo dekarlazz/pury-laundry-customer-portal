@@ -1,6 +1,6 @@
 import { History, Home, LayoutDashboard, LogOut, Menu, Plus, X } from 'lucide-react'
-import { useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth'
 import { Logo } from './Logo'
 
@@ -16,6 +16,11 @@ export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+
+  useEffect(() => {
+    if (!location.hash) window.scrollTo({ top: 0 })
+  }, [location.pathname, location.hash])
 
   function handleLogout() {
     logout()
@@ -132,7 +137,7 @@ export function Layout() {
 
       <footer className="hidden border-t border-brand-100 bg-white md:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-sm text-ink-500 lg:px-8">
-          <p>© 2026 Pury Laundry. Customer Portal demo.</p>
+          <p>© 2026 Pury Laundry.</p>
           <p>Antar-jemput gratis untuk semua layanan.</p>
         </div>
       </footer>

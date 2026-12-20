@@ -20,7 +20,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
 
   return (
     <Link
-      to={`/register?layanan=${service.id}`}
+      to={`/orders/new?layanan=${service.id}`}
       className="group flex items-center gap-4 rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_10px_35px_rgba(18,60,74,0.06)] transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_16px_40px_rgba(18,60,74,0.10)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 sm:p-5"
     >
       <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700">

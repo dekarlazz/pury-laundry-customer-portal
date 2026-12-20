@@ -1,40 +1,12 @@
 # Pury Laundry — Customer Portal
 
-Customer Portal Pury Laundry adalah aplikasi web demo yang membantu pelanggan melihat layanan laundry, membuat pesanan, menjadwalkan antar-jemput, melakukan pembayaran, dan melacak status cucian.
+Customer Portal Pury Laundry adalah aplikasi web demo untuk pelanggan laundry. Pelanggan dapat melihat layanan, membuat pesanan, menjadwalkan antar-jemput, melakukan pembayaran, melihat riwayat, dan melacak status cucian dalam satu portal.
 
+![Beranda Customer Portal Pury Laundry](assets/screenshots/beranda.png)
 
-## Status Pengembangan
+## Demo
 
-Project ini dibangun bertahap berdasarkan rancangan 9 layar (S-01 sampai S-09).
-
-- [x] **Tahap 1 — Scaffold + Beranda (S-01)**
-- [x] **Tahap 2 — Registrasi, Login, dan Dashboard (S-02–S-04)**
-- [x] **Tahap 3 — Formulir dan Konfirmasi Pesanan (S-05–S-06)**
-- [x] **Tahap 4 — Pembayaran, Riwayat, dan Pelacakan (S-07–S-09)**
-- [ ] Tahap 5 — Penyempurnaan, dokumentasi, dan deployment
-
-Kesembilan layar utama sudah terhubung. Tahap berikutnya adalah penyempurnaan, screenshot aplikasi asli, dan deployment.
-
-## Fitur yang Sudah Dibangun
-
-- Beranda responsif untuk layar seluler dan desktop
-- Informasi tiga layanan: Reguler, Express, dan Cuci Saja
-- Harga dan estimasi pengerjaan yang berasal dari satu sumber data
-- Registrasi pelanggan dengan validasi nama, email, nomor telepon, dan kata sandi
-- Login dummy menggunakan akun demo atau akun yang baru didaftarkan
-- Sesi pengguna yang tersimpan di `localStorage`
-- Dashboard pelanggan dengan pesanan aktif dan daftar layanan & tarif
-- Proteksi route Dashboard dan pemesanan agar hanya bisa dibuka setelah login
-- Formulir pesanan dengan pilihan layanan, estimasi berat, jadwal, alamat, dan catatan
-- Perhitungan estimasi biaya secara langsung dari tarif layanan dan berat
-- Ringkasan pesanan sebelum konfirmasi
-- Pesanan baru tersimpan di `localStorage` dan tampil sebagai pesanan aktif di Dashboard
-- Pembayaran dummy melalui QRIS, transfer bank, e-wallet, atau tunai dengan unggah bukti
-- Riwayat pesanan dengan filter semua, aktif, dan selesai
-- Detail pesanan dengan timeline pelacakan dari diterima sampai diterima pelanggan
-- Pembatalan pesanan sebelum penjemputan; tombol nonaktif setelah cucian dijemput
-- Header, menu seluler, dan navigasi bawah yang menyesuaikan status login
-- Routing untuk seluruh halaman Customer Portal
+Project ini siap di-deploy ke Vercel dari repository GitHub. Link demo publik akan ditambahkan setelah deployment selesai.
 
 ### Akun Demo
 
@@ -43,7 +15,49 @@ Email: nadia@email.com
 Kata sandi: laundry123
 ```
 
-Akun demo hanya digunakan untuk presentasi dan tidak terhubung ke server autentikasi sungguhan.
+Akun demo hanya digunakan untuk presentasi dan tidak terhubung ke server autentikasi sungguhan. Pengunjung juga dapat mendaftarkan akun baru; akun tersebut hanya tersimpan di `localStorage` browser masing-masing.
+
+## Tampilan Aplikasi
+
+| Dashboard | Pesanan Baru |
+| --- | --- |
+| ![Dashboard pelanggan](assets/screenshots/dashboard.png) | ![Formulir pesanan baru](assets/screenshots/pesanan-baru.png) |
+
+| Pembayaran | Pelacakan Pesanan |
+| --- | --- |
+| ![Halaman pembayaran](assets/screenshots/pembayaran.png) | ![Detail dan pelacakan pesanan](assets/screenshots/pelacakan.png) |
+
+| Riwayat Pesanan | Tampilan Seluler |
+| --- | --- |
+| ![Riwayat pesanan](assets/screenshots/riwayat.png) | ![Dashboard pada layar seluler](assets/screenshots/dashboard-mobile.png) |
+
+## Fitur
+
+- Beranda responsif dengan informasi layanan Reguler, Express, dan Cuci Saja
+- Registrasi pelanggan dengan validasi nama, email, nomor telepon, dan kata sandi
+- Login dummy menggunakan akun demo atau akun yang baru didaftarkan
+- Sesi pengguna yang tersimpan di `localStorage`
+- Dashboard pelanggan dengan pesanan aktif dan daftar layanan & tarif
+- Formulir pesanan dengan pilihan layanan, estimasi berat, jadwal, alamat, dan catatan
+- Perhitungan estimasi biaya secara langsung dari tarif layanan dan berat
+- Ringkasan pesanan sebelum konfirmasi
+- Pesanan baru tersimpan di `localStorage` dan tampil sebagai pesanan aktif di Dashboard
+- Pembayaran dummy melalui QRIS, transfer bank, e-wallet, atau tunai dengan unggah bukti
+- Riwayat pesanan dengan filter semua, aktif, dan selesai
+- Detail pesanan dengan timeline pelacakan dari pesanan diterima sampai diterima pelanggan
+- Pembatalan pesanan sebelum penjemputan; tombol nonaktif setelah cucian dijemput
+- Proteksi route Dashboard dan pemesanan agar hanya bisa dibuka setelah login
+- Header, menu seluler, dan navigasi bawah yang menyesuaikan status login
+
+## Alur Demo yang Disarankan
+
+1. Masuk menggunakan akun demo Nadia.
+2. Buka Dashboard dan lihat pesanan aktif `PL-20261219-001`.
+3. Buat pesanan baru, periksa ringkasannya, lalu konfirmasi.
+4. Buka Riwayat untuk melihat pesanan aktif dan pesanan yang sudah selesai.
+5. Buka detail pesanan untuk melihat timeline pelacakan.
+6. Bayar pesanan Nadia sebesar Rp22.800 dan unggah bukti pembayaran dummy.
+7. Status pembayaran berubah menjadi **Menunggu verifikasi**.
 
 ## Teknologi
 
@@ -53,6 +67,7 @@ Akun demo hanya digunakan untuk presentasi dan tidak terhubung ke server autenti
 - Tailwind CSS
 - React Router
 - Lucide React
+- Plus Jakarta Sans
 
 ## Menjalankan Project
 
@@ -76,18 +91,26 @@ npm run preview
 ## Struktur Project
 
 ```text
+assets/
+└── screenshots/   # Screenshot aplikasi asli untuk README
+public/            # Favicon dan gambar pratinjau tautan
 src/
-├── components/   # Komponen tampilan yang dipakai berulang
-├── context/      # State bersama, misalnya pengguna yang sedang masuk
-├── data/         # Data dummy layanan, akun demo, dan pesanan
-├── lib/          # Fungsi bantuan, misalnya format Rupiah
-├── pages/        # Halaman berdasarkan route
-├── types/        # Definisi tipe TypeScript
-├── App.tsx       # Peta route aplikasi
-├── index.css     # Tailwind dan design token
-└── main.tsx      # Titik masuk aplikasi
+├── components/    # Komponen tampilan yang dipakai berulang
+├── context/       # State bersama, misalnya pengguna yang sedang masuk
+├── data/          # Data dummy layanan, akun demo, dan pesanan
+├── lib/           # Fungsi bantuan, format, dan penyimpanan pesanan
+├── pages/         # Halaman berdasarkan route
+├── types/         # Definisi tipe TypeScript
+├── App.tsx        # Peta route aplikasi
+├── index.css      # Tailwind dan design token
+└── main.tsx       # Titik masuk aplikasi
+vercel.json        # Konfigurasi routing SPA untuk deployment Vercel
 ```
 
-## Catatan Demo
+## Batasan Demo
 
-Project ini merupakan demo portofolio dan tugas kuliah. Data pelanggan, pesanan, dan pembayaran yang akan digunakan pada tahap berikutnya adalah data dummy, bukan data transaksi asli.
+Project ini merupakan demo portofolio dan tugas kuliah dengan lingkup **Customer Portal**. Data pelanggan, pesanan, dan pembayaran adalah data dummy yang disimpan di browser, bukan data transaksi asli.
+
+Verifikasi pembayaran dan perubahan status menjadi **Lunas** dilakukan melalui sistem admin. Sistem admin tersebut berada di luar lingkup Customer Portal ini, sehingga setelah pelanggan mengunggah bukti pembayaran, statusnya berhenti di **Menunggu verifikasi**.
+
+Pengembangan berikutnya dapat menggunakan backend seperti Firebase atau Supabase untuk autentikasi sungguhan, penyimpanan pesanan terpusat, unggah bukti pembayaran, panel admin, dan notifikasi pelanggan.

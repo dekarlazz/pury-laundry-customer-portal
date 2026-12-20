@@ -150,13 +150,13 @@ export function PaymentPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <p className="text-sm font-extrabold tracking-wide text-brand-700 uppercase">
-        S-07 · Pembayaran
+        Pembayaran
       </p>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
         Selesaikan pembayaran
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-ink-500">
-        Ini pembayaran dummy untuk demo. Tidak ada transaksi uang sungguhan yang diproses.
+        Pilih metode pembayaran, lalu unggah bukti agar dapat diverifikasi oleh admin.
       </p>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1.35fr_0.65fr]">
@@ -217,7 +217,7 @@ export function PaymentPage() {
                     {proofName || 'Unggah bukti pembayaran'}
                   </span>
                   <span className="mt-1 block text-sm text-ink-500">
-                    File hanya dibaca namanya untuk demo dan tidak dikirim ke server.
+                    Pastikan nominal dan waktu pembayaran terlihat jelas pada bukti yang diunggah.
                   </span>
                 </span>
               </label>

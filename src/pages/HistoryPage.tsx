@@ -36,7 +36,7 @@ export function HistoryPage() {
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="text-sm font-extrabold tracking-wide text-brand-700 uppercase">
-            S-08 · Riwayat Pesanan
+            Riwayat Pesanan
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
             Pesanan {user.name.split(' ')[0]}
