@@ -1,46 +1,26 @@
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { ProtectedRoute } from './components/ProtectedRoute'
 import { ComingSoonPage } from './pages/ComingSoonPage'
+import { DashboardPage } from './pages/DashboardPage'
 import { HomePage } from './pages/HomePage'
+import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
 
-// Peta route aplikasi. Tahap 1 baru mengisi Beranda (S-01).
-// Route lain sudah disiapkan supaya struktur URL-nya jelas sejak awal.
+// Peta route aplikasi.
+// S-01 sampai S-04 sudah terisi; S-05 sampai S-09 menyusul bertahap.
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="register" element={<RegisterPage />} />
+        <Route path="login" element={<LoginPage />} />
 
-        <Route
-          path="register"
-          element={
-            <ComingSoonPage
-              title="Daftar Akun"
-              stage="S-02 · Tahap 2"
-              description="Formulir registrasi pelanggan akan dibangun pada tahap berikutnya."
-            />
-          }
-        />
-        <Route
-          path="login"
-          element={
-            <ComingSoonPage
-              title="Login"
-              stage="S-03 · Tahap 2"
-              description="Halaman masuk pelanggan akan dibangun pada tahap berikutnya."
-            />
-          }
-        />
-        <Route
-          path="dashboard"
-          element={
-            <ComingSoonPage
-              title="Dashboard Pelanggan"
-              stage="S-04 · Tahap 2"
-              description="Ringkasan pesanan aktif dan layanan akan tampil di sini."
-            />
-          }
-        />
+        <Route element={<ProtectedRoute />}>
+          <Route path="dashboard" element={<DashboardPage />} />
+        </Route>
+
         <Route
           path="orders/new"
           element={
