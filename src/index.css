@@ -1,0 +1,44 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+/*
+  Design token Pury Laundry.
+  Mengubah warna di sini akan mengubah seluruh aplikasi yang memakai
+  class seperti bg-brand-600, text-ink-900, dan bg-mist-50.
+*/
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-system, system-ui, sans-serif;
+
+  --color-brand-50: #eefafb;
+  --color-brand-100: #d7f2f5;
+  --color-brand-200: #b2e4ea;
+  --color-brand-300: #7fcdd8;
+  --color-brand-500: #159db0;
+  --color-brand-600: #0e8a9b;
+  --color-brand-700: #0c7180;
+  --color-brand-800: #0d5b67;
+
+  --color-ink-500: #5d7d88;
+  --color-ink-700: #2d5563;
+  --color-ink-900: #123c4a;
+
+  --color-mist-50: #f3fafb;
+  --color-mist-100: #e8f5f7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-mist-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
