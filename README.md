@@ -9,7 +9,7 @@ Project ini dibangun bertahap berdasarkan rancangan 9 layar (S-01 sampai S-09).
 
 - [x] **Tahap 1 — Scaffold + Beranda (S-01)**
 - [x] **Tahap 2 — Registrasi, Login, dan Dashboard (S-02–S-04)**
-- [ ] Tahap 3 — Formulir dan Konfirmasi Pesanan (S-05–S-06)
+- [x] **Tahap 3 — Formulir dan Konfirmasi Pesanan (S-05–S-06)**
 - [ ] Tahap 4 — Pembayaran, Riwayat, dan Pelacakan (S-07–S-09)
 - [ ] Tahap 5 — Penyempurnaan, dokumentasi, dan deployment
 
@@ -24,7 +24,11 @@ Route untuk halaman berikutnya sudah disiapkan dan sementara menampilkan halaman
 - Login dummy menggunakan akun demo atau akun yang baru didaftarkan
 - Sesi pengguna yang tersimpan di `localStorage`
 - Dashboard pelanggan dengan pesanan aktif dan daftar layanan & tarif
-- Proteksi route Dashboard agar hanya bisa dibuka setelah login
+- Proteksi route Dashboard dan pemesanan agar hanya bisa dibuka setelah login
+- Formulir pesanan dengan pilihan layanan, estimasi berat, jadwal, alamat, dan catatan
+- Perhitungan estimasi biaya secara langsung dari tarif layanan dan berat
+- Ringkasan pesanan sebelum konfirmasi
+- Pesanan baru tersimpan di `localStorage` dan tampil sebagai pesanan aktif di Dashboard
 - Header, menu seluler, dan navigasi bawah yang menyesuaikan status login
 - Routing untuk seluruh halaman Customer Portal
 

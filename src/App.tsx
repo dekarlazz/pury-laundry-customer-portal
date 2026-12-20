@@ -5,10 +5,12 @@ import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
+import { NewOrderPage } from './pages/NewOrderPage'
+import { OrderConfirmPage } from './pages/OrderConfirmPage'
 import { RegisterPage } from './pages/RegisterPage'
 
 // Peta route aplikasi.
-// S-01 sampai S-04 sudah terisi; S-05 sampai S-09 menyusul bertahap.
+// S-01 sampai S-06 sudah terisi; S-07 sampai S-09 menyusul bertahap.
 export default function App() {
   return (
     <Routes>
@@ -19,28 +21,10 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="orders/new" element={<NewOrderPage />} />
+          <Route path="orders/confirm" element={<OrderConfirmPage />} />
         </Route>
 
-        <Route
-          path="orders/new"
-          element={
-            <ComingSoonPage
-              title="Formulir Pesanan Baru"
-              stage="S-05 · Tahap 3"
-              description="Pilihan layanan, estimasi berat, jadwal, dan alamat penjemputan akan dibangun di sini."
-            />
-          }
-        />
-        <Route
-          path="orders/confirm"
-          element={
-            <ComingSoonPage
-              title="Ringkasan & Konfirmasi"
-              stage="S-06 · Tahap 3"
-              description="Detail pesanan dan estimasi biaya akan diperiksa kembali di halaman ini."
-            />
-          }
-        />
         <Route
           path="payment/:orderId"
           element={

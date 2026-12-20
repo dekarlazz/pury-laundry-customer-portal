@@ -4,7 +4,8 @@ import { StatusBadge } from '../components/StatusBadge'
 import { useAuth } from '../context/auth'
 import { seedOrders } from '../data/demo'
 import { laundryServices } from '../data/services'
-import { formatRupiah } from '../lib/format'
+import { formatRupiah, formatWeight } from '../lib/format'
+import { readCreatedOrders } from '../lib/orders'
 import type { ServiceId } from '../types/laundry'
 
 const serviceIcons: Record<ServiceId, typeof Shirt> = {
@@ -13,13 +14,9 @@ const serviceIcons: Record<ServiceId, typeof Shirt> = {
   'cuci-saja': WashingMachine,
 }
 
-function formatWeight(value: number) {
-  return `${value.toLocaleString('id-ID', { maximumFractionDigits: 1 })} kg`
-}
-
 // S-04 — Dashboard pelanggan.
-// Pesanan aktif dummy hanya ditampilkan untuk akun demo Nadia.
-// Akun yang baru didaftarkan mulai dengan keadaan kosong.
+// Dashboard menggabungkan pesanan dummy Nadia dan pesanan baru
+// yang dibuat pengunjung lalu disimpan di localStorage.
 export function DashboardPage() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
@@ -27,7 +24,7 @@ export function DashboardPage() {
   if (!user) return null
 
   const firstName = user.name.split(' ')[0]
-  const activeOrders = seedOrders.filter(
+  const activeOrders = [...readCreatedOrders(), ...seedOrders].filter(
     (order) => order.customerId === user.id && order.status !== 'diterima',
   )
 
@@ -132,8 +129,7 @@ export function DashboardPage() {
             <div className="mt-5 rounded-3xl border border-dashed border-brand-200 bg-white p-6 text-center">
               <p className="font-extrabold text-ink-900">Belum ada pesanan aktif</p>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-500">
-                Pesanan pertamamu akan muncul di sini setelah formulir pesanan selesai dibuat
-                pada Tahap 3.
+                Buat pesanan pertamamu dan statusnya akan muncul di sini.
               </p>
               <Link
                 to="/orders/new"

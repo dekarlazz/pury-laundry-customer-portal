@@ -6,3 +6,8 @@ export function formatRupiah(value: number): string {
     maximumFractionDigits: 0,
   }).format(value)
 }
+
+// Mengubah angka 3.5 menjadi "3,5 kg" dengan format Indonesia.
+export function formatWeight(value: number): string {
+  return `${value.toLocaleString('id-ID', { maximumFractionDigits: 1 })} kg`
+}

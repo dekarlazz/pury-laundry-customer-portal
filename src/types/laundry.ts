@@ -43,4 +43,18 @@ export interface LaundryOrder {
   paymentStatus: PaymentStatus
   estimatedCompletionLabel: string
   pickupAddress: string
+  pickupDateLabel?: string
+  pickupTimeLabel?: string
+  notes?: string
+}
+
+// Isian formulir S-05 yang belum dikonfirmasi menjadi pesanan.
+export interface OrderDraft {
+  customerId: string
+  serviceId: ServiceId
+  estimatedWeightKg: number
+  pickupDate: string
+  pickupTime: string
+  pickupAddress: string
+  notes: string
 }
